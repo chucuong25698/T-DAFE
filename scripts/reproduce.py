@@ -51,23 +51,10 @@ def raw_replay(raw, frozen, work, report):
     shutil.copytree(frozen, bench)
     with tarfile.open(bench / 'frozen_source.tar.gz') as archive:
         archive.extractall(source, filter='data')
-    count = 0
-    with tarfile.open(raw, 'r:') as outer:
-        for member in outer:
-            name = Path(member.name)
-            if not name.match('attempt_*.tar.gz'):
-                continue
-            destination = bench / 'attempts' / name.parent.name
-            with tarfile.open(fileobj=outer.extractfile(member), mode='r|gz') as inner:
-                inner.extractall(destination, filter='data')
-            count += 1
-            if count % 50 == 0:
-                print(f'Unpacked {count}/416 attempts', flush=True)
-    if count != 416:
-        raise ValueError(f'Expected 416 attempts, found {count}')
     print('Checking all attempts and computing run metrics...', flush=True)
-    run('revision_round2/deposit/offline_recompute.py', '--source-checkout', source,
-        '--benchmark-dir', bench, '--report-dir', report)
+    subprocess.run([sys.executable, ROOT / 'revision_round2/deposit/offline_recompute.py',
+                    '--source-checkout', source, '--benchmark-dir', bench,
+                    '--report-dir', report, '--raw-tar', raw.resolve()], check=True)
 
 
 def main():

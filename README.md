@@ -9,7 +9,7 @@ This repository contains ROS 2 packages, simulation models, configuration, tests
 | Goal | Start here | Requirements |
 | --- | --- | --- |
 | Verify the reported summaries and four recovery controls | [Recheck the archive](#recheck-the-archive) | Python, approximately 64 MB download |
-| Recompute run metrics from every attempt | [Raw replay](#raw-replay) | Both Zenodo archives, at least 30 GiB free |
+| Recompute run metrics from every attempt | [Raw replay](#raw-replay) | Both Zenodo archives, Linux and 2 GiB of temporary space |
 | Run a new two-robot simulation | [Gazebo pilot](#gazebo-pilot) | Linux, Git, Python, Docker Engine |
 | Repeat the experiment grid or inject a missing parent | [Full benchmark](#full-benchmark) and [Recovery controls](#recovery-controls) | Validated simulation environment |
 
@@ -38,7 +38,7 @@ curl -fL --retry 3 'https://zenodo.org/records/24384698/files/tdafe_round2_raw_a
 python3 scripts/reproduce.py "$HOME/tdafe-data" --raw
 ```
 
-This path extracts the original source and 416 attempts, verifies the protocol, recorded image identities and attempt checksums, and runs the archived analyzer. It then runs the analysis addenda from this repository. Expect 270 valid main runs, 144 valid sensitivity runs, two retained infrastructure failures and no missing scenarios. It compares the regenerated CSVs and matrix audit with the archive. See `recheck/raw/computed/matrix_audit.json`. Use `*_zero_aware.csv` for the corrected group and paired statistics because the early summary helper dropped some numeric zeros.
+This path extracts the original source and processes all 416 attempts one scenario at a time in a temporary directory. It checks the protocol, recorded image identities and attempt checksums with the archived analyzer, then runs the analysis addenda from this repository. Expect 270 valid main runs, 144 valid sensitivity runs, two retained infrastructure failures and no missing scenarios. It compares the regenerated CSVs and matrix audit with the archive. See `recheck/raw/computed/matrix_audit.json`. Use `*_zero_aware.csv` for the corrected group and paired statistics because the early summary helper dropped some numeric zeros.
 
 ## Gazebo pilot
 

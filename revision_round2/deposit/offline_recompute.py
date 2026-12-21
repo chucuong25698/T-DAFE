@@ -7,9 +7,53 @@ scenario configuration, source identity and recorded image identity.
 """
 
 import argparse
+from collections import defaultdict
 import json
 from pathlib import Path
 import sys
+import tarfile
+import tempfile
+
+
+def stream_runs(analysis, frozen, benchmark, raw):
+    """Give the unmodified analyzer one scenario directory at a time."""
+    read_runs = analysis.load_runs
+    rows = frozen.matrix()
+    with tarfile.open(raw, 'r:') as outer, tempfile.TemporaryDirectory() as scratch:
+        members = defaultdict(list)
+        for member in outer:
+            path = Path(member.name)
+            if member.isfile() and path.match('attempt_*.tar.gz'):
+                members[path.parent.name].append(member)
+        if (set(members) != {row['run_id'] for row in rows}
+                or sum(map(len, members.values())) != 416):
+            raise ValueError('Raw archive does not cover the complete experiment grid')
+
+        # The archived load_runs compares the entire matrix with the protocol
+        # before iterating. Keep the same rows, ordering and list equality.
+        class Scenarios(list):
+            def __iter__(self):
+                for index, row in enumerate(super().__iter__(), 1):
+                    with tempfile.TemporaryDirectory(dir=scratch) as temp:
+                        for member in members[row['run_id']]:
+                            with tarfile.open(fileobj=outer.extractfile(member),
+                                              mode='r|gz') as inner:
+                                inner.extractall(temp, filter='data')
+                        link = benchmark / 'attempts' / row['run_id']
+                        link.symlink_to(temp, target_is_directory=True)
+                        try:
+                            yield row
+                        finally:
+                            link.unlink()
+                    if index % 25 == 0 or index == len(rows):
+                        print(f'Checked {index}/{len(rows)} scenarios', flush=True)
+
+        (benchmark / 'attempts').mkdir(exist_ok=True)
+        analysis.matrix = lambda: Scenarios(rows)
+        try:
+            return read_runs(benchmark)
+        finally:
+            analysis.matrix = frozen.matrix
 
 
 def main():
@@ -17,6 +61,7 @@ def main():
     parser.add_argument('--source-checkout', type=Path, required=True)
     parser.add_argument('--benchmark-dir', type=Path, required=True)
     parser.add_argument('--report-dir', type=Path, required=True)
+    parser.add_argument('--raw-tar', type=Path)
     args = parser.parse_args()
     checkout = args.source_checkout.resolve(strict=True)
     benchmark = args.benchmark_dir.resolve(strict=True)
@@ -49,6 +94,13 @@ def main():
         return protocol
 
     analysis.read_protocol = read_protocol_offline
+    if args.raw_tar:
+        # Bind the original loader before wrapping it to avoid recursion.
+        original = analysis.load_runs
+        def streamed(root):
+            analysis.load_runs = original
+            return stream_runs(analysis, frozen, root, args.raw_tar)
+        analysis.load_runs = streamed
     sys.argv = [str(checkout / 'tools' / 'round2_analysis.py'),
                 '--benchmark-dir', str(benchmark), '--report-dir', str(report)]
     analysis.main()
