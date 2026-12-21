@@ -1,0 +1,9 @@
+string robot_id
+uint32 frontier_entity_count
+uint32 active_frontier_count
+uint32 event_count
+uint32 block_count
+uint32 pending_block_count
+uint32 missing_parent_count
+uint32 stale_event_count
+builtin_interfaces/Time timestamp

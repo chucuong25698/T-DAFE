@@ -1,0 +1,9 @@
+/**:
+  ros__parameters:
+    costmap_topic: /map
+    costmap_updates_topic: /map_updates
+    visualize: true
+    planner_frequency: 0.15
+    potential_scale: 3.0
+    gain_scale: 1.0
+    min_frontier_size: 1.0

@@ -1,0 +1,10 @@
+uint16 schema_version
+string block_id
+string robot_id
+uint64 round_id
+builtin_interfaces/Time timestamp
+string[] parent_hashes
+fl_dag_msgs/FrontierEvent[] events
+geometry_msgs/Pose robot_pose_summary
+string payload_hash
+uint32 payload_bytes

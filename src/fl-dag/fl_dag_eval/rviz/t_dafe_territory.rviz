@@ -1,0 +1,28 @@
+Panels:
+  - Class: rviz_common/Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+    - Alpha: 0.7
+      Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: Map
+      Topic:
+        Value: /map
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: T-DAFE Territory
+      Topic:
+        Value: /fl_dag/territory_markers
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: T-DAFE Frontier Cost
+      Topic:
+        Value: /fl_dag/frontier_cost_markers
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+  Name: root

@@ -1,0 +1,6 @@
+profiles:
+  N0: {loss_rate: 0.0, delay_ms: 0.0, jitter_ms: 0.0, blackout_windows: ''}
+  N1: {loss_rate: 0.05, delay_ms: 75.0, jitter_ms: 25.0, blackout_windows: ''}
+  N2: {loss_rate: 0.15, delay_ms: 200.0, jitter_ms: 100.0, blackout_windows: ''}
+  N3: {loss_rate: 0.30, delay_ms: 500.0, jitter_ms: 300.0, blackout_windows: ''}
+  N4: {loss_rate: 0.15, delay_ms: 200.0, jitter_ms: 100.0, blackout_windows: '60-90,180-220'}

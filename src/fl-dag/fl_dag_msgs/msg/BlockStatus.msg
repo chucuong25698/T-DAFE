@@ -1,0 +1,9 @@
+string robot_id
+string block_id
+builtin_interfaces/Time timestamp
+bool accepted
+bool duplicate
+bool causal_ready
+bool recovered
+string[] missing_parent_hashes
+string reject_reason

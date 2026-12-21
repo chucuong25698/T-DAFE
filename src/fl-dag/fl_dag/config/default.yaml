@@ -1,0 +1,13 @@
+/**:
+  ros__parameters:
+    block_period: 1.0
+    max_events_per_block: 10
+    parent_head_limit: 8
+    max_retries: 3
+    retry_backoff: 0.5
+    retry_multiplier: 2.0
+    retry_jitter: 0.1
+    cache_ttl: 120.0
+    match_radius: 0.5
+    missing_cycles: 2
+    stale_timeout: 30.0

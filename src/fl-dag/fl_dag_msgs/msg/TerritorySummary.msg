@@ -1,0 +1,23 @@
+uint8 REPRESENTATION_INFLUENCE_FIELD=0
+uint8 REPRESENTATION_CONVEX_HULL=1
+uint8 REPRESENTATION_ALPHA_SHAPE=2
+
+string robot_id
+builtin_interfaces/Time timestamp
+string frame_id
+string region_id
+uint8 representation_type
+float32 area_m2
+geometry_msgs/Point[] polygon
+geometry_msgs/Point[] influence_centers
+uint32 completion_cell_count
+uint32 completion_frontier_count
+uint32 cluster_count
+uint32 dbscan_noise_count
+float32 region_sigma
+float32 dbscan_epsilon_r
+uint32 dbscan_min_pts
+float32 confidence
+string[] supporting_event_ids
+string[] supporting_block_ids
+string[] completed_frontier_ids

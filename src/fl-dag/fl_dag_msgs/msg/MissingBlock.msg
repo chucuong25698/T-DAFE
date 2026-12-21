@@ -1,0 +1,4 @@
+string requester_robot_id
+string missing_block_hash
+builtin_interfaces/Time request_time
+uint32 retry_count

@@ -1,0 +1,11 @@
+string robot_id
+builtin_interfaces/Time timestamp
+string frame_id
+geometry_msgs/Vector3 direction
+geometry_msgs/Point origin
+float32 confidence
+float32 window_sec
+uint32 window_frontier_count
+float32 time_decay_tau
+string last_completed_frontier_id
+string[] supporting_frontier_ids

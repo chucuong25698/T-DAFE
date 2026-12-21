@@ -1,0 +1,24 @@
+uint8 CREATED=0
+uint8 TX=1
+uint8 RX=2
+uint8 DROPPED=3
+uint8 ACCEPTED=4
+uint8 DUPLICATE=5
+uint8 MISSING_DETECTED=6
+uint8 REQUESTED=7
+uint8 RETRANSMITTED=8
+uint8 RECOVERED=9
+uint8 CAUSAL_READY=10
+uint8 REPLAYED=11
+uint8 REJECTED=12
+
+string run_id
+string robot_id
+builtin_interfaces/Time timestamp
+uint8 action
+string block_id
+string related_block_id
+string event_id
+uint32 payload_bytes
+uint32 retry_count
+string detail

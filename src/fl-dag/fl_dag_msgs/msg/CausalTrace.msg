@@ -1,0 +1,13 @@
+string run_id
+string attempt_id
+string robot_id
+builtin_interfaces/Time sim_time
+uint64 monotonic_ns
+string stage
+string parent_block_id
+string block_id
+string event_id
+string frontier_id
+string goal_uuid
+string nav_status
+string detail

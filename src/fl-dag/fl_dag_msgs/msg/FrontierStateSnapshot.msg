@@ -1,0 +1,5 @@
+string robot_id
+builtin_interfaces/Time timestamp
+fl_dag_msgs/FrontierEntity[] frontiers
+uint64 applied_event_count
+uint64 applied_block_count
