@@ -13,7 +13,7 @@ This repository contains ROS 2 packages, simulation models, configuration, tests
 | Run a new two-robot simulation | [Gazebo pilot](#gazebo-pilot) | Linux, Git, Python, Docker Engine |
 | Repeat the experiment grid or inject a missing parent | [Full benchmark](#full-benchmark) and [Recovery controls](#recovery-controls) | Validated simulation environment |
 
-Run all commands in Bash from the root of a fresh Git clone. Use an up-to-date Python 3.10 or later with `tarfile.data_filter`. The host analysis scripts use the standard library.
+Use GitHub's **Code → HTTPS** URL to clone this repository into a writable directory under your Linux home directory. Run all commands in Bash from the root of that clone. Snap-packaged Docker can see a different `/tmp` from the host, which can cause a permission error when colcon creates `log/`. Use an up-to-date Python 3.10 or later with `tarfile.data_filter`. The host analysis scripts use the standard library.
 
 ## Recheck the archive
 

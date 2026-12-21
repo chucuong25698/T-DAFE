@@ -28,5 +28,9 @@ exec docker run --rm --user "$(id -u):$(id -g)" \
   -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro \
   -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp -e ROS_LOCALHOST_ONLY=1 \
   -e TURTLEBOT3_MODEL=burger -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
-  "$image" bash -ec "source /opt/ros/humble/setup.bash
+  "$image" bash -ec "test -f src/fl-dag/fl_dag/package.xml && test -w . || {
+    echo 'Docker cannot see a writable repository. Clone under your Linux home directory.' >&2
+    exit 1
+  }
+  source /opt/ros/humble/setup.bash
 $command"
