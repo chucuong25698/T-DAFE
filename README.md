@@ -13,7 +13,14 @@ This repository contains ROS 2 packages, simulation models, configuration, tests
 | Run a new two-robot simulation | [Gazebo pilot](#gazebo-pilot) | Linux, Git, Python, Docker Engine |
 | Repeat the experiment grid or inject a missing parent | [Full benchmark](#full-benchmark) and [Recovery controls](#recovery-controls) | Validated simulation environment |
 
-Use GitHub's **Code → HTTPS** URL to clone this repository into a writable directory under your Linux home directory. Run all commands in Bash from the root of that clone. Snap-packaged Docker can see a different `/tmp` from the host, which can cause a permission error when colcon creates `log/`. Use an up-to-date Python 3.10 or later with `tarfile.data_filter`. The host analysis scripts use the standard library.
+Clone into a writable directory under your Linux home directory. Run the remaining commands in Bash from the root of the clone.
+
+```bash
+git clone https://github.com/chucuong25698/T-DAFE.git "$HOME/T-DAFE"
+cd "$HOME/T-DAFE"
+```
+
+Snap-packaged Docker can see a different `/tmp` from the host, which can cause a permission error when colcon creates `log/`. Use an up-to-date Python 3.10 or later with `tarfile.data_filter`. The host analysis scripts use the standard library.
 
 ## Recheck the archive
 
@@ -24,6 +31,8 @@ mkdir -p "$HOME/tdafe-data"
 curl -fL --retry 3 'https://zenodo.org/records/24384698/files/tdafe_round2_reviewer_v2.tar.gz?download=1' -o "$HOME/tdafe-data/tdafe_round2_reviewer_v2.tar.gz"
 python3 scripts/reproduce.py "$HOME/tdafe-data"
 ```
+
+If Zenodo returns HTTP 403, open the [record](https://zenodo.org/records/24384698) in a browser and follow its access instructions. You can also run the Python command with the directory containing a previously downloaded copy of the same archive.
 
 The script verifies the archive SHA-256, checks four control traces against their block, event, frontier and goal IDs, and regenerates 17 CSV files from the archived run, pair and event tables. It compares the new files byte for byte with the reference tables. See `recheck/tables/computed/` and `recheck/tables/controls/control_timeline.csv`. For another check, pass a fresh directory with `--output`.
 
